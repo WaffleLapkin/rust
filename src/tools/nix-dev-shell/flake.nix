@@ -2,11 +2,16 @@
   description = "rustc dev shell";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  inputs.fenix = {
+    url = "github:nix-community/fenix";
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
 
   outputs =
     {
       self,
       nixpkgs,
+      fenix,
     }:
     let
       inherit (nixpkgs) lib;
@@ -14,7 +19,7 @@
     in
     {
       devShells = forEachSystem (system: {
-        default = nixpkgs.legacyPackages.${system}.callPackage ./shell.nix { };
+        default = nixpkgs.legacyPackages.${system}.callPackage ./shell.nix { fenix = fenix.packages.${system}; };
       });
 
       packages = forEachSystem (system: {
