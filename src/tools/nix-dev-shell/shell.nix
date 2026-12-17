@@ -25,7 +25,7 @@ pkgs.mkShell {
     RUSTC_ICE = 0;
     SSL_CERT_FILE = cacert;
     # cargo seems to dlopen libcurl, so we need it in the ld library path
-    LD_LIBRARY_PATH = "${makeLibraryPath [pkgs.stdenv.cc.cc.lib pkgs.curl]}";
+    LD_LIBRARY_PATH = "${makeLibraryPath [pkgs.stdenv.cc.cc.lib pkgs.curl pkgs.zlib]}";
   };
 
   # Without this, the c compiler runs with `-O2` by default. This causes
